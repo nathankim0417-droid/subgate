@@ -1,0 +1,17 @@
+# Subscription plans offered on both platforms.
+# stars:     price in Telegram Stars (XTR). Telegram requires Stars for digital goods.
+# usd_cents: price charged through Stripe (Discord), in US cents.
+
+[[plans]]
+id = "monthly"
+name = "Monthly access"
+days = 30
+stars = 250
+usd_cents = 500
+
+[[plans]]
+id = "quarterly"
+name = "3-month access"
+days = 90
+stars = 650
+usd_cents = 1300

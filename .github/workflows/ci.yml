@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t subgate .
+      # With no config the app must exit with a clear config error (exit code 1).
+      - run: |
+          set +e
+          out=$(docker run --rm subgate 2>&1); code=$?
+          echo "$out"
+          [ "$code" -eq 1 ] && echo "$out" | grep -q "config error"
